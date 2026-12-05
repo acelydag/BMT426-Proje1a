@@ -1,0 +1,21 @@
+# Sanal ortam ve derleme çıktıları
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# IDE ayarları
+.idea/
+.vscode/
+
+# Büyük ham veri kümesi (CICIDS2017 CSV dosyaları yerel tutulur, depoya eklenmez)
+data/raw/*.csv
+data/raw/**/*.csv
+data/raw/TrafficLabelling/
+data/fixture/*.csv
+
+# İşletim sistemi geçici dosyaları
+.DS_Store
+Thumbs.db
+~$*.docx

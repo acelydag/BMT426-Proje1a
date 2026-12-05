@@ -1,0 +1,4 @@
+SENTETİK FİXTURE — CICIDS2017 DEĞİLDİR.
+seed=42, n_ips_per_class=8, flows_per_ip=64
+satır=3072, sınıflar=['Benign', 'DDoS', 'DoS', 'PortScan', 'Brute Force', 'Bot/Web']
+Gerçek veri: UNB CIC Generated Labelled Flows CSV dosyalarını data/raw/ altına koyun.

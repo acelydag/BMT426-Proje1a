@@ -1,0 +1,34 @@
+,max
+Total Length of Fwd Packets,1162781.0
+Total Length of Bwd Packets,575681633.0
+Flow Bytes/s,2070000000.0
+Average Packet Size,2161.28
+Packet Length Mean,2078.153846
+Total Fwd Packets,193200.0
+Total Backward Packets,256740.0
+Fwd Packet Length Mean,2412.5287356321837
+Bwd Packet Length Mean,5800.5
+Subflow Fwd Bytes,1162781.0
+Subflow Bwd Bytes,575681633.0
+Flow Duration,119999835.0
+Flow IAT Mean,118000000.0
+Flow IAT Std,83700000.0
+Flow IAT Max,119929704.0
+Fwd IAT Mean,119123385.0
+Bwd IAT Mean,119153387.0
+Flow Packets/s,3000000.0
+Active Mean,101659665.0
+Idle Mean,119929704.0
+Idle Max,119929704.0
+Fwd IAT Total,120000000.0
+Destination Port,65407.0
+Protocol,17.0
+SYN Flag Count,1.0
+ACK Flag Count,1.0
+PSH Flag Count,1.0
+FIN Flag Count,1.0
+Init_Win_bytes_forward,65535.0
+Init_Win_bytes_backward,65535.0
+Down/Up Ratio,7.0
+Fwd Header Length,3939424.0
+Bwd Header Length,5134800.0

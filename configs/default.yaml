@@ -1,0 +1,29 @@
+# Proje1a varsayılan ayarlar (eğitmen şablonu Tablo 5 ile uyumlu).
+# CICIDS2017 CSV yoksa --source fixture kullanılır.
+seed: 42
+window_size: 32
+minority_stride: 16
+image_size: 32
+batch_size: 32
+epochs: 30
+patience: 8
+learning_rate: 0.001
+weight_decay: 0.0001
+train_ratio: 0.70
+val_ratio: 0.15
+test_ratio: 0.15
+rp_eps_grid: [0.05, 0.10, 0.15, 0.20]
+rp_eps_fallback: 0.10
+tune_eps: true
+tune_eps_epochs: 12
+rf_trees: 200
+xgb_rounds: 150
+xgb_max_depth: 6
+xgb_learning_rate: 0.05
+gaf_feature: "Packet Length Mean"
+# Sınıf başına toplam pencere tavanı (%70/%15/%15 oranını koruyarak uygulanır: ~700/150/150)
+max_windows_per_class: 1000
+# Sentetik doğrulama verisi (yalnız --source fixture için; CICIDS2017 değildir)
+fixture:
+  n_ips_per_class: 15
+  flows_per_ip: 128

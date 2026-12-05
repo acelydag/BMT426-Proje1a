@@ -1,0 +1,5 @@
+Yöntem,Accuracy,Macro F1,F1_saldiri,Yanlış pozitif oranı,Çok sınıflı Macro F1
+Random Forest,0.997271,0.995830,0.998282,0.000000,0.950214
+XGBoost,0.993179,0.989497,0.995716,0.020000,0.958958
+En başarılı tek görüntü (RGB + CNN),0.986357,0.978941,0.991438,0.040000,0.969757
+Adaptive Fusion,0.978172,0.966960,0.986207,0.033333,0.966032

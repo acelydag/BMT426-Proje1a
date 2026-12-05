@@ -1,0 +1,1077 @@
+{
+  "data_source": "cicids2017",
+  "data_note": "CICIDS2017 Generated Labelled Flows (8 gün CSV, data/raw).",
+  "seed": 42,
+  "device": "cpu",
+  "hyperparameters": {
+    "window_size": 32,
+    "minority_stride": 16,
+    "image_size": 32,
+    "batch_size": 32,
+    "epochs": 30,
+    "patience": 8,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "rf_trees": 200,
+    "xgb_rounds": 150,
+    "max_windows_per_class": 1000
+  },
+  "gaf_self_check": {
+    "gaf_max_abs_error": 5.219217591431599e-24,
+    "ok": true
+  },
+  "clean": {
+    "n_raw_rows": 3119345,
+    "dropped_blank_rows": 288602,
+    "n_raw": 2830743,
+    "synthetic_src_ip": false,
+    "synthetic_timestamp": false,
+    "afternoon_12h_adjusted": 1471716,
+    "resolved_features": {
+      "Total Length of Fwd Packets": "Total Length of Fwd Packets",
+      "Total Length of Bwd Packets": "Total Length of Bwd Packets",
+      "Flow Bytes/s": "Flow Bytes/s",
+      "Average Packet Size": "Average Packet Size",
+      "Packet Length Mean": "Packet Length Mean",
+      "Total Fwd Packets": "Total Fwd Packets",
+      "Total Backward Packets": "Total Backward Packets",
+      "Fwd Packet Length Mean": "Fwd Packet Length Mean",
+      "Bwd Packet Length Mean": "Bwd Packet Length Mean",
+      "Subflow Fwd Bytes": "Subflow Fwd Bytes",
+      "Subflow Bwd Bytes": "Subflow Bwd Bytes",
+      "Flow Duration": "Flow Duration",
+      "Flow IAT Mean": "Flow IAT Mean",
+      "Flow IAT Std": "Flow IAT Std",
+      "Flow IAT Max": "Flow IAT Max",
+      "Fwd IAT Mean": "Fwd IAT Mean",
+      "Bwd IAT Mean": "Bwd IAT Mean",
+      "Flow Packets/s": "Flow Packets/s",
+      "Active Mean": "Active Mean",
+      "Idle Mean": "Idle Mean",
+      "Idle Max": "Idle Max",
+      "Fwd IAT Total": "Fwd IAT Total",
+      "Destination Port": "Destination Port",
+      "Protocol": "Protocol",
+      "SYN Flag Count": "SYN Flag Count",
+      "ACK Flag Count": "ACK Flag Count",
+      "PSH Flag Count": "PSH Flag Count",
+      "FIN Flag Count": "FIN Flag Count",
+      "Init_Win_bytes_forward": "Init_Win_bytes_forward",
+      "Init_Win_bytes_backward": "Init_Win_bytes_backward",
+      "Down/Up Ratio": "Down/Up Ratio",
+      "Fwd Header Length": "Fwd Header Length",
+      "Bwd Header Length": "Bwd Header Length"
+    },
+    "dropped_nan_inf": 2867,
+    "dropped_duplicates": 114035,
+    "n_clean": 2713841,
+    "class_counts_flow": {
+      "Benign": 2250326,
+      "DoS": 199414,
+      "DDoS": 128022,
+      "PortScan": 119922,
+      "Brute Force": 11976,
+      "Bot/Web": 4134,
+      "Other": 47
+    },
+    "raw_label_counts_flow": {
+      "BENIGN": 2250326,
+      "DoS Hulk": 178177,
+      "DDoS": 128022,
+      "PortScan": 119922,
+      "DoS GoldenEye": 10286,
+      "FTP-Patator": 6878,
+      "DoS slowloris": 5688,
+      "DoS Slowhttptest": 5263,
+      "SSH-Patator": 5098,
+      "Bot": 1954,
+      "Web Attack – Brute Force": 1507,
+      "Web Attack – XSS": 652,
+      "Infiltration": 36,
+      "Web Attack – Sql Injection": 21,
+      "Heartbleed": 11
+    }
+  },
+  "leakage_audit": {
+    "shared_flows_train_val": 0,
+    "shared_flows_train_test": 0,
+    "shared_flows_val_test": 0,
+    "shared_atomic_src_ips": 0,
+    "split_mode_by_class": {
+      "Benign": "src_ip_atomic",
+      "Bot/Web": "chronological_block",
+      "Brute Force": "chronological_block",
+      "DDoS": "chronological_block",
+      "DoS": "chronological_block",
+      "PortScan": "chronological_block"
+    },
+    "leakage_free": true
+  },
+  "n_windows_before_cap": {
+    "test": {
+      "Benign": 9882,
+      "Bot/Web": 24,
+      "Brute Force": 109,
+      "DDoS": 600,
+      "DoS": 930,
+      "PortScan": 562
+    },
+    "train": {
+      "Benign": 46113,
+      "Bot/Web": 123,
+      "Brute Force": 518,
+      "DDoS": 2800,
+      "DoS": 4342,
+      "PortScan": 2623
+    },
+    "val": {
+      "Benign": 10056,
+      "Bot/Web": 26,
+      "Brute Force": 109,
+      "DDoS": 600,
+      "DoS": 932,
+      "PortScan": 562
+    }
+  },
+  "n_windows": {
+    "train": 3441,
+    "val": 735,
+    "test": 733
+  },
+  "n_windows_by_class": {
+    "test": {
+      "Benign": 150,
+      "Bot/Web": 24,
+      "Brute Force": 109,
+      "DDoS": 150,
+      "DoS": 150,
+      "PortScan": 150
+    },
+    "train": {
+      "Benign": 700,
+      "Bot/Web": 123,
+      "Brute Force": 518,
+      "DDoS": 700,
+      "DoS": 700,
+      "PortScan": 700
+    },
+    "val": {
+      "Benign": 150,
+      "Bot/Web": 26,
+      "Brute Force": 109,
+      "DDoS": 150,
+      "DoS": 150,
+      "PortScan": 150
+    }
+  },
+  "chosen_rp_eps": 0.05,
+  "rp_eps_val_macro_f1": {
+    "0.05": 0.7990699755067777,
+    "0.1": 0.7397726206723335,
+    "0.15": 0.7201681374567043,
+    "0.2": 0.6895623251148303
+  },
+  "image_transform_seconds": {
+    "rgb_total": 0.10994720000007874,
+    "gaf_total": 0.08060100000011516,
+    "rp_total": 0.03489920000015445,
+    "all_total": 0.22544740000034835,
+    "rgb_per_window": 2.2397066612360714e-05,
+    "gaf_per_window": 1.641902627828787e-05,
+    "rp_per_window": 7.109227948697179e-06,
+    "all_per_window": 4.5925320839345764e-05
+  },
+  "python": "3.12.10",
+  "torch": "2.15.0+cpu",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "best_single_binary": "RGB + CNN",
+  "best_single_multiclass": "RGB + CNN",
+  "binary": {
+    "Random Forest": {
+      "accuracy": 0.9972714870395635,
+      "precision": 1.0,
+      "recall": 0.9965694682675815,
+      "f1_attack": 0.9982817869415808,
+      "macro_f1": 0.9958296351926447,
+      "fpr": 0.0,
+      "confusion_matrix": [
+        [
+          150,
+          0
+        ],
+        [
+          2,
+          581
+        ]
+      ],
+      "n": 733
+    },
+    "XGBoost": {
+      "accuracy": 0.9931787175989086,
+      "precision": 0.9948630136986302,
+      "recall": 0.9965694682675815,
+      "f1_attack": 0.9957155098543273,
+      "macro_f1": 0.9894965509137857,
+      "fpr": 0.02,
+      "confusion_matrix": [
+        [
+          147,
+          3
+        ],
+        [
+          2,
+          581
+        ]
+      ],
+      "n": 733
+    },
+    "RGB + CNN": {
+      "accuracy": 0.9863574351978172,
+      "precision": 0.9897435897435898,
+      "recall": 0.9931389365351629,
+      "f1_attack": 0.9914383561643836,
+      "macro_f1": 0.978940654592259,
+      "fpr": 0.04,
+      "confusion_matrix": [
+        [
+          144,
+          6
+        ],
+        [
+          4,
+          579
+        ]
+      ],
+      "n": 733
+    },
+    "GAF + CNN": {
+      "accuracy": 0.9399727148703957,
+      "precision": 0.9560067681895094,
+      "recall": 0.9691252144082333,
+      "f1_attack": 0.9625212947189097,
+      "macro_f1": 0.9059181816060302,
+      "fpr": 0.17333333333333334,
+      "confusion_matrix": [
+        [
+          124,
+          26
+        ],
+        [
+          18,
+          565
+        ]
+      ],
+      "n": 733
+    },
+    "RP + CNN": {
+      "accuracy": 0.8840381991814461,
+      "precision": 0.9430604982206405,
+      "recall": 0.9090909090909091,
+      "f1_attack": 0.925764192139738,
+      "macro_f1": 0.830483342175788,
+      "fpr": 0.21333333333333335,
+      "confusion_matrix": [
+        [
+          118,
+          32
+        ],
+        [
+          53,
+          530
+        ]
+      ],
+      "n": 733
+    },
+    "Concatenation Fusion": {
+      "accuracy": 0.984993178717599,
+      "precision": 0.9965277777777778,
+      "recall": 0.9845626072041166,
+      "f1_attack": 0.9905090595340811,
+      "macro_f1": 0.9773392203207865,
+      "fpr": 0.013333333333333334,
+      "confusion_matrix": [
+        [
+          148,
+          2
+        ],
+        [
+          9,
+          574
+        ]
+      ],
+      "n": 733
+    },
+    "Equal Weight Fusion": {
+      "accuracy": 0.9877216916780355,
+      "precision": 0.9897610921501706,
+      "recall": 0.9948542024013722,
+      "f1_attack": 0.9923011120615911,
+      "macro_f1": 0.9809990408792804,
+      "fpr": 0.04,
+      "confusion_matrix": [
+        [
+          144,
+          6
+        ],
+        [
+          3,
+          580
+        ]
+      ],
+      "n": 733
+    },
+    "Adaptive Fusion": {
+      "accuracy": 0.9781718963165075,
+      "precision": 0.9913344887348353,
+      "recall": 0.9811320754716981,
+      "f1_attack": 0.9862068965517241,
+      "macro_f1": 0.9669596574261888,
+      "fpr": 0.03333333333333333,
+      "confusion_matrix": [
+        [
+          145,
+          5
+        ],
+        [
+          11,
+          572
+        ]
+      ],
+      "n": 733
+    }
+  },
+  "multiclass": {
+    "Random Forest": {
+      "accuracy": 0.9631650750341064,
+      "macro_f1": 0.9502144781820033,
+      "per_class_f1": {
+        "Benign": 0.9174311926605505,
+        "DDoS": 1.0,
+        "DoS": 0.9436619718309859,
+        "PortScan": 0.9830508474576272,
+        "Brute Force": 1.0,
+        "Bot/Web": 0.8571428571428571
+      },
+      "confusion_matrix": [
+        [
+          150,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          150,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          16,
+          0,
+          134,
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          0,
+          145,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          109,
+          0
+        ],
+        [
+          6,
+          0,
+          0,
+          0,
+          0,
+          18
+        ]
+      ],
+      "n": 733
+    },
+    "XGBoost": {
+      "accuracy": 0.9699863574351978,
+      "macro_f1": 0.9589575794798045,
+      "per_class_f1": {
+        "Benign": 0.9933774834437086,
+        "DDoS": 0.9523809523809523,
+        "DoS": 0.9473684210526315,
+        "PortScan": 0.976897689768977,
+        "Brute Force": 1.0,
+        "Bot/Web": 0.8837209302325582
+      },
+      "confusion_matrix": [
+        [
+          150,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          150,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          15,
+          135,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          148,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          109,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          5,
+          0,
+          19
+        ]
+      ],
+      "n": 733
+    },
+    "RGB + CNN": {
+      "accuracy": 0.9672578444747613,
+      "macro_f1": 0.9697565489085264,
+      "per_class_f1": {
+        "Benign": 0.9664429530201343,
+        "DDoS": 0.9551282051282052,
+        "DoS": 0.9273356401384083,
+        "PortScan": 1.0,
+        "Brute Force": 0.990909090909091,
+        "Bot/Web": 0.9787234042553191
+      },
+      "confusion_matrix": [
+        [
+          144,
+          0,
+          4,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          149,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          13,
+          134,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          150,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          109,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          23
+        ]
+      ],
+      "n": 733
+    },
+    "GAF + CNN": {
+      "accuracy": 0.679399727148704,
+      "macro_f1": 0.6317231188135953,
+      "per_class_f1": {
+        "Benign": 0.8076923076923077,
+        "DDoS": 0.8970588235294118,
+        "DoS": 0.6140350877192983,
+        "PortScan": 0.6196581196581197,
+        "Brute Force": 0.31343283582089554,
+        "Bot/Web": 0.5384615384615384
+      },
+      "confusion_matrix": [
+        [
+          126,
+          0,
+          2,
+          14,
+          2,
+          6
+        ],
+        [
+          1,
+          122,
+          6,
+          21,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          70,
+          66,
+          2,
+          4
+        ],
+        [
+          1,
+          0,
+          0,
+          145,
+          0,
+          4
+        ],
+        [
+          25,
+          0,
+          0,
+          63,
+          21,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          9,
+          0,
+          14
+        ]
+      ],
+      "n": 733
+    },
+    "RP + CNN": {
+      "accuracy": 0.6098226466575716,
+      "macro_f1": 0.5339605120693119,
+      "per_class_f1": {
+        "Benign": 0.7175572519083969,
+        "DDoS": 0.8785714285714286,
+        "DoS": 0.6173913043478261,
+        "PortScan": 0.5598455598455598,
+        "Brute Force": 0.017699115044247787,
+        "Bot/Web": 0.4126984126984127
+      },
+      "confusion_matrix": [
+        [
+          94,
+          4,
+          8,
+          25,
+          3,
+          16
+        ],
+        [
+          5,
+          123,
+          1,
+          21,
+          0,
+          0
+        ],
+        [
+          7,
+          2,
+          71,
+          64,
+          0,
+          6
+        ],
+        [
+          1,
+          0,
+          0,
+          145,
+          0,
+          4
+        ],
+        [
+          4,
+          0,
+          0,
+          104,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          9,
+          0,
+          13
+        ]
+      ],
+      "n": 733
+    },
+    "Concatenation Fusion": {
+      "accuracy": 0.965893587994543,
+      "macro_f1": 0.9685246278013099,
+      "per_class_f1": {
+        "Benign": 0.9696969696969697,
+        "DDoS": 0.9517684887459807,
+        "DoS": 0.9246575342465754,
+        "PortScan": 1.0,
+        "Brute Force": 0.9863013698630136,
+        "Bot/Web": 0.9787234042553191
+      },
+      "confusion_matrix": [
+        [
+          144,
+          0,
+          4,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          148,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          13,
+          135,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          150,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          108,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          23
+        ]
+      ],
+      "n": 733
+    },
+    "Equal Weight Fusion": {
+      "accuracy": 0.9645293315143247,
+      "macro_f1": 0.9644283509332529,
+      "per_class_f1": {
+        "Benign": 0.9668874172185431,
+        "DDoS": 0.952076677316294,
+        "DoS": 0.9263157894736842,
+        "PortScan": 0.9966555183946488,
+        "Brute Force": 0.9863013698630136,
+        "Bot/Web": 0.9583333333333334
+      },
+      "confusion_matrix": [
+        [
+          146,
+          0,
+          2,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          149,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          14,
+          132,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          149,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          108,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          23
+        ]
+      ],
+      "n": 733
+    },
+    "Adaptive Fusion": {
+      "accuracy": 0.9631650750341064,
+      "macro_f1": 0.9660324877887777,
+      "per_class_f1": {
+        "Benign": 0.9573770491803278,
+        "DDoS": 0.9551282051282052,
+        "DoS": 0.926829268292683,
+        "PortScan": 0.9966555183946488,
+        "Brute Force": 0.9814814814814815,
+        "Bot/Web": 0.9787234042553191
+      },
+      "confusion_matrix": [
+        [
+          146,
+          0,
+          3,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          149,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          13,
+          133,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          149,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          0,
+          106,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          23
+        ]
+      ],
+      "n": 733
+    }
+  },
+  "ablation": [
+    {
+      "RGB": "Evet",
+      "GAF": "Hayır",
+      "RP": "Hayır",
+      "İkili Macro F1": 0.8918879056047198,
+      "Çok Sınıflı Macro F1": 0.9399697093420384,
+      "Macro F1": 0.9399697093420384
+    },
+    {
+      "RGB": "Hayır",
+      "GAF": "Evet",
+      "RP": "Hayır",
+      "İkili Macro F1": 0.4697589652046319,
+      "Çok Sınıflı Macro F1": 0.2929842410399169,
+      "Macro F1": 0.2929842410399169
+    },
+    {
+      "RGB": "Hayır",
+      "GAF": "Hayır",
+      "RP": "Evet",
+      "İkili Macro F1": 0.4430091185410334,
+      "Çok Sınıflı Macro F1": 0.3028433581762054,
+      "Macro F1": 0.3028433581762054
+    },
+    {
+      "RGB": "Evet",
+      "GAF": "Evet",
+      "RP": "Hayır",
+      "İkili Macro F1": 0.8791977789328229,
+      "Çok Sınıflı Macro F1": 0.9610651594329069,
+      "Macro F1": 0.9610651594329069
+    },
+    {
+      "RGB": "Evet",
+      "GAF": "Hayır",
+      "RP": "Evet",
+      "İkili Macro F1": 0.9472195579980012,
+      "Çok Sınıflı Macro F1": 0.9136101557297569,
+      "Macro F1": 0.9136101557297569
+    },
+    {
+      "RGB": "Hayır",
+      "GAF": "Evet",
+      "RP": "Evet",
+      "İkili Macro F1": 0.8634821769330585,
+      "Çok Sınıflı Macro F1": 0.29392611928492324,
+      "Macro F1": 0.29392611928492324
+    },
+    {
+      "RGB": "Evet",
+      "GAF": "Evet",
+      "RP": "Evet",
+      "İkili Macro F1": 0.9669596574261888,
+      "Çok Sınıflı Macro F1": 0.9660324877887777,
+      "Macro F1": 0.9660324877887777
+    }
+  ],
+  "fusion_weights": [
+    {
+      "Trafik türü": "Benign",
+      "Test pencere sayısı": 150,
+      "RGB ağırlığı": 0.18104544281959534,
+      "GAF ağırlığı": 0.8158366084098816,
+      "RP ağırlığı": 0.0031180267687886953
+    },
+    {
+      "Trafik türü": "DDoS",
+      "Test pencere sayısı": 150,
+      "RGB ağırlığı": 0.55516517162323,
+      "GAF ağırlığı": 0.4431839883327484,
+      "RP ağırlığı": 0.0016510358545929193
+    },
+    {
+      "Trafik türü": "DoS",
+      "Test pencere sayısı": 150,
+      "RGB ağırlığı": 0.7681501507759094,
+      "GAF ağırlığı": 0.05505777895450592,
+      "RP ağırlığı": 0.176792174577713
+    },
+    {
+      "Trafik türü": "PortScan",
+      "Test pencere sayısı": 150,
+      "RGB ağırlığı": 0.9672843217849731,
+      "GAF ağırlığı": 0.03109557554125786,
+      "RP ağırlığı": 0.001620718277990818
+    },
+    {
+      "Trafik türü": "Brute Force",
+      "Test pencere sayısı": 109,
+      "RGB ağırlığı": 0.9624134302139282,
+      "GAF ağırlığı": 0.036977581679821014,
+      "RP ağırlığı": 0.000608877104241401
+    },
+    {
+      "Trafik türü": "Bot/Web",
+      "Test pencere sayısı": 24,
+      "RGB ağırlığı": 0.9641664028167725,
+      "GAF ağırlığı": 0.035652708262205124,
+      "RP ağırlığı": 0.0001808906818041578
+    }
+  ],
+  "timings": {
+    "Random Forest": {
+      "binary": {
+        "train_seconds": 0.3788062000000991,
+        "predict_ms_per_window": 0.08870736698491258,
+        "image_seconds_per_window": 0.0
+      },
+      "multiclass": {
+        "train_seconds": 0.483055400000012,
+        "predict_ms_per_window": 0.11912196452928148,
+        "image_seconds_per_window": 0.0
+      }
+    },
+    "XGBoost": {
+      "binary": {
+        "train_seconds": 0.429395999999997,
+        "predict_ms_per_window": 0.002932469304347675,
+        "image_seconds_per_window": 0.0
+      },
+      "multiclass": {
+        "train_seconds": 1.4339959000001272,
+        "predict_ms_per_window": 0.006806548431042985,
+        "image_seconds_per_window": 0.0
+      }
+    },
+    "RGB + CNN": {
+      "binary": {
+        "train_seconds": 11.307561300000089,
+        "predict_ms_per_window": 0.06798226466581193,
+        "image_seconds_per_window": 2.2397066612360714e-05,
+        "epochs_run": 17,
+        "best_val_macro_f1": 0.9420107785303329
+      },
+      "multiclass": {
+        "train_seconds": 23.080710100000033,
+        "predict_ms_per_window": 0.06410218281018455,
+        "image_seconds_per_window": 2.2397066612360714e-05,
+        "epochs_run": 30,
+        "best_val_macro_f1": 0.9685990338164251
+      }
+    },
+    "GAF + CNN": {
+      "binary": {
+        "train_seconds": 21.788074099999903,
+        "predict_ms_per_window": 0.06592905866283884,
+        "image_seconds_per_window": 1.641902627828787e-05,
+        "epochs_run": 30,
+        "best_val_macro_f1": 0.9117647058823529
+      },
+      "multiclass": {
+        "train_seconds": 12.397243200000048,
+        "predict_ms_per_window": 0.07390313778958972,
+        "image_seconds_per_window": 1.641902627828787e-05,
+        "epochs_run": 18,
+        "best_val_macro_f1": 0.7468142719858816
+      }
+    },
+    "RP + CNN": {
+      "binary": {
+        "train_seconds": 10.650446300000112,
+        "predict_ms_per_window": 0.09184024556667546,
+        "image_seconds_per_window": 7.109227948697179e-06,
+        "epochs_run": 15,
+        "best_val_macro_f1": 0.7990699755067777
+      },
+      "multiclass": {
+        "train_seconds": 11.156192899999951,
+        "predict_ms_per_window": 0.06702332878637988,
+        "image_seconds_per_window": 7.109227948697179e-06,
+        "epochs_run": 15,
+        "best_val_macro_f1": 0.5667914813820325
+      }
+    },
+    "Concatenation Fusion": {
+      "binary": {
+        "train_seconds": 48.36081839999997,
+        "predict_ms_per_window": 0.18035075034073328,
+        "image_seconds_per_window": 4.5925320839345764e-05,
+        "epochs_run": 26,
+        "best_val_macro_f1": 0.9429579482770972
+      },
+      "multiclass": {
+        "train_seconds": 53.406850100000156,
+        "predict_ms_per_window": 0.19781241473356947,
+        "image_seconds_per_window": 4.5925320839345764e-05,
+        "epochs_run": 30,
+        "best_val_macro_f1": 0.9695922179365888
+      }
+    },
+    "Equal Weight Fusion": {
+      "binary": {
+        "train_seconds": 39.235471399999824,
+        "predict_ms_per_window": 0.176990450204773,
+        "image_seconds_per_window": 4.5925320839345764e-05,
+        "epochs_run": 22,
+        "best_val_macro_f1": 0.9399475278474616
+      },
+      "multiclass": {
+        "train_seconds": 51.18778269999984,
+        "predict_ms_per_window": 0.19984693042251608,
+        "image_seconds_per_window": 4.5925320839345764e-05,
+        "epochs_run": 27,
+        "best_val_macro_f1": 0.9664771431780981
+      }
+    },
+    "Adaptive Fusion": {
+      "binary": {
+        "train_seconds": 25.770553899999868,
+        "predict_ms_per_window": 0.28821568894967625,
+        "image_seconds_per_window": 4.5925320839345764e-05,
+        "epochs_run": 13,
+        "best_val_macro_f1": 0.9338235294117647
+      },
+      "multiclass": {
+        "train_seconds": 41.0187863000001,
+        "predict_ms_per_window": 0.20855484311018643,
+        "image_seconds_per_window": 4.5925320839345764e-05,
+        "epochs_run": 21,
+        "best_val_macro_f1": 0.9675869543277943
+      }
+    }
+  },
+  "n_flows_clean": 2713841,
+  "n_windows_total": 4909,
+  "wall_clock_seconds": 415.6259835000001
+}
